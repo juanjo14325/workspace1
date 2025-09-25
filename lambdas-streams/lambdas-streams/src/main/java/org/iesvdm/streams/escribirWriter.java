@@ -1,4 +1,4 @@
-package org.iesvdm;
+package org.iesvdm.streams;
 
 import java.io.BufferedOutputStream;
 import java.io.FileOutputStream;

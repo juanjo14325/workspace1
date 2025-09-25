@@ -1,4 +1,4 @@
-package org.iesvdm;
+package org.iesvdm.streams;
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 public class lecturadelinea {
