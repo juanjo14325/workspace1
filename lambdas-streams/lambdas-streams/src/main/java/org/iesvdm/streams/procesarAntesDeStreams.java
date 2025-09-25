@@ -1,10 +1,8 @@
 package org.iesvdm.streams;
-import org.iesvdm.streams.Dish;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 
 public class procesarAntesDeStreams {

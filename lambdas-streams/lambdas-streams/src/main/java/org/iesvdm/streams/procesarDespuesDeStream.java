@@ -23,7 +23,7 @@ public class procesarDespuesDeStream {
 				 new Dish("prawns", false, 300, Dish.Type.FISH),
 				 new Dish("salmon", false, 450, Dish.Type.FISH) );
 
-            Predicate<Dish> dishBajaCalorias = z -> z.getCalories() < 300;
+            //Predicate<Dish> dishBajaCalorias = z -> z.getCalories() < 300;
 
             List<String> ListLowCalories= menu.stream()
                 .filter(x->x.getCalories()<400)
