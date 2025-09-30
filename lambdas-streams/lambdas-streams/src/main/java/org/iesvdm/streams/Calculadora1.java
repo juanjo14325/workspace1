@@ -3,6 +3,7 @@ package org.streams;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.function.Predicate;
 
 public class Calculadora1 {
 
@@ -62,7 +63,17 @@ while(!salir){
 String[] instruccionArr = input.trim().split(" ");
 
 //Valido input y hago la operacion correspondiente.
-if (validarInput.validarStr(instruccionArr, mapOperacionesStr.keySet())) {
+if(validarInput.validarNum(instruccionArr)){
+
+    Predicate<Integer> predicadoEsPar = (num) -> num % 2 == 0;
+
+    if (predicadoEsPar.test(Integer.parseInt(instruccionArr[0]))) {
+
+        System.out.println("El numero es par");
+
+    }
+
+}else if (validarInput.validarStr(instruccionArr, mapOperacionesStr.keySet())) {
 
 
 
@@ -77,6 +88,8 @@ input = sc.nextLine();
 
 //Condicion de salida
 salir = input.equalsIgnoreCase("exit") || input.equalsIgnoreCase("salir");
+
+
 
 }
 

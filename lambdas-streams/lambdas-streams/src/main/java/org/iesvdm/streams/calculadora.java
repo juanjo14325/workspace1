@@ -8,9 +8,9 @@ public class calculadora {
 
     // validar
     // operar
-    private static Map<String, OperacionStr> mapOperacionesStr = new HashMap<>();
+    
+    public static void main(String[] args) {
 
-    private void inicializar (){
         Operacion operacionSuma = (x,y) -> x+y;
         mapOperaciones.put("+",(x,y) -> x+y);
         mapOperaciones.put("add",(x,y) -> x+y);
@@ -23,20 +23,9 @@ public class calculadora {
 
         mapOperaciones.put("/",(x,y) -> x/y);
         mapOperaciones.put("div",(x,y) -> x/y);
-
-        OperacionStr upper = a -> a.toUpperCase();
-        mapOperacionesStr.put("upper",  upper);
-
-        mapOperacionesStr.put("lower",  s -> s.toLowerCase());
-
-
-    }
-    public static void main(String[] args) {
-;
         
-    
+        String input = "";
         Scanner scanner = new Scanner(System.in);
-        String input = scanner.nextLine();
 
         while (true){
 
