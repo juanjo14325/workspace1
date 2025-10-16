@@ -1,3 +1,4 @@
+
 package org.streams;
 
 import java.util.HashMap;
@@ -56,6 +57,21 @@ public static void main(String [] args) {
 Scanner sc = new Scanner(System.in);
 String input = sc.nextLine();
 boolean salir = false;
+}
+
+public static boolean validarNum (String[] arr) {
+    boolean salida = false;
+    if (instruccionArr.length == 1) {
+
+    }
+        try {
+            Integer.parseInt(instruccionArr[0]);
+            salida = true;
+        } catch (Exception e) {
+            salida = false;
+        }
+    
+    return salida;
 
 while(!salir){
 
@@ -66,36 +82,49 @@ String[] instruccionArr = input.trim().split(" ");
 if(validarInput.validarNum(instruccionArr)){
 
     Predicate<Integer> predicadoEsPar = (num) -> num % 2 == 0;
+    Predicate<Integer> predicadoEsPrimo = num -> {
+        int cont = 2;
+        boolean esPrimo = true;
+        while (esPrimo && cont <= Math.sqrt(num)) {
+           esPrimo = num % cont != 0;
+            cont++;
+        }
+    };
 
+    if (predicadoEsPrimo.test(Integer.parseInt(instruccionArr[0]))) {
+        
+        System.out.println("El numero es primo");
+        
+    }
     if (predicadoEsPar.test(Integer.parseInt(instruccionArr[0]))) {
 
         System.out.println("El numero es par");
 
     }
 
-}else if (validarInput.validarStr(instruccionArr, mapOperacionesStr.keySet())) {
+    }else if (validarInput.validarStr(instruccionArr, mapOperacionesStr.keySet())) {
 
 
 
-} else if(validarInput.validar(instruccionArr, mapOperaciones.keySet())) {
+    } else if(validarInput.validar(instruccionArr, mapOperaciones.keySet())) {  
 
-Operacion.calcular(instruccionArr, mapOperaciones);
+    Operacion.calcular(instruccionArr, mapOperaciones);
 
-}
+    }
 
-//Pido nuevo input
-input = sc.nextLine();
+    //Pido nuevo input
+    input = sc.nextLine();
 
-//Condicion de salida
-salir = input.equalsIgnoreCase("exit") || input.equalsIgnoreCase("salir");
+    //Condicion de salida
+    salir = input.equalsIgnoreCase("exit") || input.equalsIgnoreCase("salir");
 
 
 
-}
+    }
 
-sc.close();
+    sc.close();
 
-}
+    }
 
 
 
